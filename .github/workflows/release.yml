@@ -1,0 +1,28 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: iris-queue-release
+  queue: max
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Test
+        run: python3 -m unittest discover -s tests -v
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/release.sh

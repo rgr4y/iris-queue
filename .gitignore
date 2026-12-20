@@ -1,0 +1,11 @@
+!/.agents/
+/.agents/*
+!/.agents/plugins/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+*.db*
+*.sqlite*
+dist/
+.DS_Store

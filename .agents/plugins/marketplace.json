@@ -1,0 +1,20 @@
+{
+  "name": "iris-queue",
+  "interface": {
+    "displayName": "Iris Queue"
+  },
+  "plugins": [
+    {
+      "name": "iris-queue",
+      "source": {
+        "source": "local",
+        "path": "./plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

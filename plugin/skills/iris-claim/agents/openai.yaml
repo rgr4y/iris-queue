@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claim queued work"
+  short_description: "Claim one SQLite queue task and submit evidence"
+  default_prompt: "Use $iris-claim to pick up an eligible task from the shared SQLite queue."
